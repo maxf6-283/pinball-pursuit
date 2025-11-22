@@ -14,11 +14,13 @@ func _ready() -> void:
 @export var flipped = false
 var flipping = false
 
+@export var mirrored = false
+
 func a(theta):
 	return wrapf(theta, -PI, PI) 
 
 func _physics_process(delta):
-	var target_angle = deg_to_rad(max_angle) if flipping == flipped else deg_to_rad(min_angle)
+	var target_angle = deg_to_rad(max_angle) if ((flipping and Global.flippers_enabled) == flipped) != mirrored else deg_to_rad(min_angle)
 	# Rotate toward target using angular velocity
 	var diff = a(target_angle - rotation)
 	if a(rotation - deg_to_rad(max_angle)) > 0:
