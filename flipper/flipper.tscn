@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://4bnhwp2ekoga"]
+
+[ext_resource type="Script" uid="uid://cc43d5mafx2wt" path="res://flipper/flipper.gd" id="1_62qx3"]
+[ext_resource type="Texture2D" uid="uid://c77kgdje6spuw" path="res://flipper/flipper.svg" id="1_qmqmj"]
+[ext_resource type="AudioStream" uid="uid://oslsgy8qop4q" path="res://sounds/clack.ogg" id="3_bruuw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_62qx3"]
+radius = 31.0
+height = 68.0
+
+[node name="Flipper" type="RigidBody2D" groups=["collide"]]
+mass = 10.0
+gravity_scale = 0.0
+custom_integrator = true
+continuous_cd = 2
+script = ExtResource("1_62qx3")
+
+[node name="Flipper" type="Sprite2D" parent="."]
+position = Vector2(50, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_qmqmj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -34, 113, -17, 130, -10, 133, 0, 130, 10, 113, 17, 0, 34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_62qx3")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+node_a = NodePath("..")
+angular_limit_upper = 1.0471976
+
+[node name="Clack" type="AudioStreamPlayer2D" parent="." groups=["collide"]]
+stream = ExtResource("3_bruuw")
+volume_db = 20.0
+max_polyphony = 2
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+enable_node_path = NodePath("../Clack")

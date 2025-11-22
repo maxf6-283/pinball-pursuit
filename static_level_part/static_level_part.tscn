@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://cr65uj7ty6jwd"]
+
+[ext_resource type="Script" uid="uid://b4fkj45vvxkww" path="res://static_level_part/static_level_part.gd" id="1_lbssd"]
+
+[node name="StaticLevelPart" type="StaticBody2D" groups=["collide", "scorecollide"]]
+script = ExtResource("1_lbssd")
+color = Color(0.011764706, 0.29411766, 0.45490196, 1)
+
+[node name="Collider" type="CollisionPolygon2D" parent="."]
+
+[node name="Line2D" type="Line2D" parent="."]
+z_index = -10
+z_as_relative = false
+closed = true
+default_color = Color(0.011764706, 0.29411766, 0.45490196, 1)

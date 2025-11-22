@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmdlqqutl7nvh"]
+
+[ext_resource type="Script" uid="uid://c2g31q5k5rboa" path="res://booster.gd" id="1_1jv0s"]
+[ext_resource type="Texture2D" uid="uid://ca88a0v0ft3ep" path="res://booster.svg" id="2_825m2"]
+[ext_resource type="AudioStream" uid="uid://baf7j0lc53mci" path="res://sounds/whoom.ogg" id="3_825m2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yvux7"]
+radius = 90.0
+
+[node name="Booster" type="Area2D"]
+script = ExtResource("1_1jv0s")
+
+[node name="Booster" type="Sprite2D" parent="."]
+texture = ExtResource("2_825m2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yvux7")
+
+[node name="Cooldown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Whoom" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_825m2")
+volume_db = 10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,128 @@
+[gd_scene load_steps=10 format=3 uid="uid://chmtuhxgfloix"]
+
+[ext_resource type="Script" uid="uid://cod7q34yd6ejw" path="res://flipper/level.gd" id="1_txdvm"]
+[ext_resource type="PackedScene" uid="uid://b5lrwd7uxyxiv" path="res://ball/ball.tscn" id="1_u52ul"]
+[ext_resource type="PackedScene" uid="uid://cr65uj7ty6jwd" path="res://static_level_part/static_level_part.tscn" id="2_vonw3"]
+[ext_resource type="PackedScene" uid="uid://4bnhwp2ekoga" path="res://flipper/flipper.tscn" id="3_oi3di"]
+[ext_resource type="PackedScene" uid="uid://bbw0u0l1pyjfl" path="res://bumper/bumper.tscn" id="4_sfy6k"]
+[ext_resource type="PackedScene" uid="uid://d0shxvqiauvep" path="res://score/score.tscn" id="5_in1hc"]
+[ext_resource type="AudioStream" uid="uid://cncs2am4wqytr" path="res://sounds/next_screen.mp3" id="7_iumd3"]
+[ext_resource type="FontFile" uid="uid://fmaa0e510kr2" path="res://Tomorrow-font/Tomorrow-Medium.ttf" id="7_osrtb"]
+[ext_resource type="PackedScene" uid="uid://bmdlqqutl7nvh" path="res://booster.tscn" id="8_8eu8s"]
+
+[node name="Level" type="Node2D" groups=["scorable"]]
+script = ExtResource("1_txdvm")
+
+[node name="Ball" parent="." instance=ExtResource("1_u52ul")]
+z_index = 10
+position = Vector2(136, 236)
+
+[node name="StaticLevelPart" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart"]
+color = Color(0.39041778, 0.48240846, 0.65757644, 1)
+polygon = PackedVector2Array(0, 1000, 200, 1100, 448, 1100, 648, 1000, 648, -10000, 600, -10000, 600, 800, 548, 820, 548, 900, 400, 950, 400, 1050, 248, 1050, 248, 950, 100, 900, 100, 820, 48, 800, 48, 0, 0, 0)
+
+[node name="Flipper" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(133, 865)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Flipper2" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(515, 865)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="Bumper" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(324, 200)
+
+[node name="ALabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = 835.0
+offset_right = 73.0
+offset_bottom = 883.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_osrtb")
+theme_override_font_sizes/font_size = 40
+text = "A"
+
+[node name="LLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 575.0
+offset_top = 835.0
+offset_right = 602.0
+offset_bottom = 883.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_osrtb")
+theme_override_font_sizes/font_size = 40
+text = "L"
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(324, 500)
+
+[node name="NextLevel" type="AudioStreamPlayer2D" parent="Camera"]
+position = Vector2(-324, -500)
+stream = ExtResource("7_iumd3")
+volume_db = 10.0
+
+[node name="Score" parent="Camera" instance=ExtResource("5_in1hc")]
+z_index = 15
+offset_left = -324.0
+offset_top = -500.0
+offset_right = -324.0
+offset_bottom = -500.0
+
+[node name="StaticLevelPart2" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart2"]
+color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+polygon = PackedVector2Array(48, 100, 430, 0, 430, -40, 270, -100, 270, -175, 48, -250, 48, -10000, 0, -10000, 0, 100)
+
+[node name="Flipper3" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(305, -130)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Bumper2" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(224, -800)
+points = 5000
+
+[node name="StaticLevelPart4" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart4"]
+color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+polygon = PackedVector2Array(600, -400, 370, -500, 370, -540, 530, -600, 530, -675, 600, -750, 648, -750, 648, -400)
+
+[node name="Flipper4" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(495, -630)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="Booster" parent="." instance=ExtResource("8_8eu8s")]
+position = Vector2(178, -436.00003)
+rotation = 0.30717796
+speed_boost = 1000.0
+
+[node name="StaticLevelPart5" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart5"]
+color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+polygon = PackedVector2Array(48, -900, 324, -950, 324, -1050, 45, -1100)
+uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)

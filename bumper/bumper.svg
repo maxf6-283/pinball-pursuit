@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="52.916668mm"
+   height="52.916664mm"
+   viewBox="0 0 52.916668 52.916664"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="bumper.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.2783488"
+     inkscape:cx="82.296443"
+     inkscape:cy="102.4865"
+     inkscape:window-width="1920"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-41.560868,-64.792705)">
+    <ellipse
+       style="fill:#3bbcc9;fill-opacity:1;stroke:#457fad;stroke-width:0.610544;stroke-opacity:1"
+       id="path1"
+       cx="68.019203"
+       cy="91.251038"
+       rx="26.153063"
+       ry="26.153061" />
+    <path
+       sodipodi:type="star"
+       style="fill:#73d154;fill-opacity:1;stroke:#45ae5d;stroke-width:1.23534;stroke-opacity:1"
+       id="path2"
+       inkscape:flatsided="false"
+       sodipodi:sides="7"
+       sodipodi:cx="74.923492"
+       sodipodi:cy="98.617249"
+       sodipodi:r1="59.565758"
+       sodipodi:r2="44.674316"
+       sodipodi:arg1="0.81200785"
+       sodipodi:arg2="1.2608068"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 115.90728,141.84234 88.551333,141.16224 66.681731,157.61007 50.157296,135.79829 23.662394,128.955 30.412711,102.43626 19.24371,77.454987 44.185651,66.198432 56.753038,41.890587 81.104813,54.372635 107.94509,49.04252 l 5.42422,26.821415 20.90189,17.6613 -17.58787,20.963705 z"
+       inkscape:transform-center-x="0.97710937"
+       inkscape:transform-center-y="-1.3627394"
+       transform="matrix(0.40802489,0,0,0.40531686,37.448553,51.279804)" />
+  </g>
+</svg>

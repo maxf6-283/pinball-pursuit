@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="219.57971"
+   height="92.122017"
+   viewBox="0 0 58.097132 24.37395"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="flipper.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0682724"
+     inkscape:cx="23.870317"
+     inkscape:cy="-147.43431"
+     inkscape:window-width="1920"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-34.639043,-250.47748)">
+    <path
+       id="path5"
+       style="fill:#f6dede;fill-opacity:1;stroke:#fbc0c0;stroke-width:1.23534;stroke-dasharray:none;stroke-opacity:1"
+       d="m 45.711372,251.09617 c -4.974275,-0.0815 -10.454468,4.85562 -10.454659,11.56777 -1.91e-4,6.71215 5.479732,11.65035 10.454142,11.5688 4.981131,-0.0817 31.193064,-3.59282 39.195541,-5.71593 7.827826,-2.07676 7.215611,-3.41729 7.189742,-5.8508 -0.02587,-2.43351 0.659956,-3.77148 -7.189225,-5.85391 -8.002474,-2.12311 -34.21441,-5.63423 -39.195541,-5.71593 z"
+       sodipodi:nodetypes="szsszss" />
+  </g>
+</svg>

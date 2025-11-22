@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bbw0u0l1pyjfl"]
+
+[ext_resource type="Script" uid="uid://cyejgx68ngcx1" path="res://bumper/bumper.gd" id="1_h31vo"]
+[ext_resource type="Texture2D" uid="uid://lcimqfhthyos" path="res://bumper/bumper.svg" id="2_sn2yj"]
+[ext_resource type="AudioStream" uid="uid://dsv2djpwh4dwv" path="res://bumper/bumper.mp3" id="3_7rcrj"]
+[ext_resource type="FontFile" uid="uid://fmaa0e510kr2" path="res://Tomorrow-font/Tomorrow-Medium.ttf" id="4_67fws"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32yb8"]
+radius = 105.0
+
+[node name="Bumper" type="AnimatableBody2D"]
+script = ExtResource("1_h31vo")
+
+[node name="Bumper" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_sn2yj")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_32yb8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_32yb8")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_7rcrj")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.875
+offset_top = -11.5
+offset_right = 33.875
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_67fws")
+theme_override_font_sizes/font_size = 40
+text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
