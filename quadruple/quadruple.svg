@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="105"
+   height="105"
+   viewBox="0 0 27.78125 27.781249"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="quadruple.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="3.4715474"
+     inkscape:cx="51.273966"
+     inkscape:cy="36.439082"
+     inkscape:window-width="1920"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-15.768497,-60.798742)">
+    <circle
+       style="fill:#ad91db;stroke:#8678ad;stroke-width:1.2"
+       id="path2"
+       cx="29.659122"
+       cy="74.689369"
+       r="13.229166" />
+    <g
+       id="g3"
+       transform="translate(0.87662832)"
+       style="fill:#d4e1ec;fill-opacity:1;stroke:#9eadbd;stroke-opacity:1">
+      <path
+         d="M 25.574588,80.929291 V 78.507829 H 19.5802 v -1.930396 l 5.994388,-8.127984 h 2.133596 v 8.127984 h 1.456263 v 1.930396 h -1.456263 v 2.421462 z m -3.369727,-4.351858 h 3.369727 v -4.555058 z"
+         id="text2"
+         style="font-weight:500;font-size:16.9333px;font-family:Tomorrow;-inkscape-font-specification:'Tomorrow Medium';text-align:center;text-anchor:middle;stroke-width:1.2"
+         aria-label="4" />
+      <path
+         d="m 31.38078,77.641411 2.088447,-3.014137 -2.088447,-2.889958 h 1.636891 l 1.53529,2.235202 h 0.270934 l 1.524002,-2.235202 h 1.63689 l -2.077158,2.87867 2.077158,3.025425 H 36.31403 l -1.501424,-2.336803 h -0.282222 l -1.467557,2.336803 z"
+         id="text3"
+         style="font-weight:500;font-size:11.2889px;font-family:Tomorrow;-inkscape-font-specification:'Tomorrow Medium';text-align:center;text-anchor:middle;stroke-width:0.6"
+         aria-label="x" />
+    </g>
+  </g>
+</svg>

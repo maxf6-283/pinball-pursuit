@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxohg6yedgyy3"]
+
+[ext_resource type="Script" uid="uid://cypebod2y6t20" path="res://bounce/bounce.gd" id="1_bklnn"]
+[ext_resource type="Texture2D" uid="uid://bp40bjlcqv54t" path="res://bounce/bounce.svg" id="2_bklnn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwa5t"]
+radius = 50.0
+
+[node name="Bounce" type="Area2D"]
+script = ExtResource("1_bklnn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vwa5t")
+
+[node name="Bounce" type="Sprite2D" parent="."]
+texture = ExtResource("2_bklnn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

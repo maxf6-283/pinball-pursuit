@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://oslsgy8qop4q" path="res://sounds/clack.ogg" id="3_bruuw"]
 
 [node name="Flipper" type="RigidBody2D" groups=["collide"]]
+collision_mask = 2
 mass = 10.0
 gravity_scale = 0.0
 custom_integrator = true
@@ -17,7 +18,7 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("1_qmqmj")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(0, -34, 113, -17, 130, -10, 133, 0, 130, 10, 113, 17, 0, 34, -21, 34, -33, 0, -21, -34)
+polygon = PackedVector2Array(0, -34, 113, -17, 130, -10, 133, 0, 130, 10, 113, 17, 0, 34, -24, 25, -33, 0, -24, -25)
 
 [node name="PinJoint2D" type="PinJoint2D" parent="."]
 node_a = NodePath("..")
@@ -30,3 +31,5 @@ max_polyphony = 2
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 enable_node_path = NodePath("../Clack")
+
+[connection signal="screen_entered" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_entered"]

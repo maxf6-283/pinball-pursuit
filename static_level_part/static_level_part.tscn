@@ -4,7 +4,7 @@
 
 [node name="StaticLevelPart" type="StaticBody2D" groups=["collide", "scorecollide"]]
 script = ExtResource("1_lbssd")
-color = Color(0.011764706, 0.29411766, 0.45490196, 1)
+color = Color(0.31764707, 0.35686275, 0.5411765, 1)
 
 [node name="Collider" type="CollisionPolygon2D" parent="."]
 

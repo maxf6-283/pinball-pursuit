@@ -26,7 +26,7 @@ func _physics_process(delta):
 	if a(rotation - deg_to_rad(max_angle)) > 0.01:
 		rotation = a(deg_to_rad(max_angle))
 		if angular_velocity > 0:
-			if angular_velocity > 3	:
+			if angular_velocity > 3:
 				$Clack.play(0.1)
 			angular_velocity = -0.75 * abs(angular_velocity)
 	if a(rotation - deg_to_rad(min_angle)) < -0.01:
@@ -38,8 +38,6 @@ func _physics_process(delta):
 
 	angular_velocity += diff * P * delta - angular_velocity * delta * D
 	angular_velocity = clampf(angular_velocity, -max_speed, max_speed)
-	#print(rotation)
-
 
 func _input(event):
 	var event_name = "right_flip" if flipped else "left_flip"
@@ -47,3 +45,7 @@ func _input(event):
 		flipping = true
 	elif event.is_action_released(event_name):
 		flipping = false
+
+
+func _on_visible_on_screen_enabler_2d_screen_entered() -> void:
+	$Clack.stop()

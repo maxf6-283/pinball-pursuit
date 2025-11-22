@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c872f8nakqp4"]
+
+[ext_resource type="Script" uid="uid://bjaeagjgy4yg1" path="res://multiball/multiball.gd" id="1_d5ug8"]
+[ext_resource type="Texture2D" uid="uid://duhghl6iywu80" path="res://multiball/multiball.svg" id="2_48kp4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwa5t"]
+radius = 50.0
+
+[node name="Multiball" type="Area2D"]
+script = ExtResource("1_d5ug8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vwa5t")
+
+[node name="Multiball" type="Sprite2D" parent="."]
+texture = ExtResource("2_48kp4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

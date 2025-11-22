@@ -3,13 +3,13 @@ extends Control
 @export var score: int = 0:
 	set(s):
 		score = s
-		$Score.text = str(s)
+		$Score.text = Global.str_num(s)
 		if s > highscore:
 			highscore = s
 @export var highscore: int:
 	set(s):
 		highscore = s
-		$Highscore.text = "Highscore: " + str(s)
+		$Highscore.text = "Highscore: " + Global.str_num(s)
 
 @export var seconds_remaining: int = 60:
 	set(s):
@@ -31,6 +31,7 @@ extends Control
 		else:
 			$TimeFlash.stop()
 			$Ticking.stop()
+			$Time.modulate = Color(1.0, 1.0, 1.0)
 
 var score_goal = score
 
@@ -38,10 +39,14 @@ func _ready() -> void:
 	score = 0
 
 func recenter_highscore():
+	$Highscore.size.x = 0
 	$Highscore.position.x = 324 - $Highscore.size.x / 2
 	
 func _process(_delta) -> void:
-	score += ceil((score_goal - score) * 0.5)
+	if score_goal > score:
+		score += ceil((score_goal - score) * 0.5)
+	else:
+		score += floor((score_goal - score) * 0.5)
 
 func shrink_highscore_in_tween(tween: Tween, duration: float) -> void:
 	tween.parallel().tween_property($Highscore, "position", Vector2(8, 8), duration)

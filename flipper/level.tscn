@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://chmtuhxgfloix"]
+[gd_scene load_steps=14 format=3 uid="uid://chmtuhxgfloix"]
 
 [ext_resource type="Script" uid="uid://cod7q34yd6ejw" path="res://flipper/level.gd" id="1_txdvm"]
 [ext_resource type="PackedScene" uid="uid://b5lrwd7uxyxiv" path="res://ball/ball.tscn" id="1_u52ul"]
@@ -11,6 +11,8 @@
 [ext_resource type="FontFile" uid="uid://fmaa0e510kr2" path="res://Tomorrow-font/Tomorrow-Medium.ttf" id="7_osrtb"]
 [ext_resource type="PackedScene" uid="uid://bmdlqqutl7nvh" path="res://booster/booster.tscn" id="8_8eu8s"]
 [ext_resource type="Texture2D" uid="uid://ckujdpdbiom0j" path="res://start.svg" id="8_uv0ne"]
+[ext_resource type="AudioStream" uid="uid://bbbm7siwh48us" path="res://sounds/bell.mp3" id="11_jn63m"]
+[ext_resource type="PackedScene" uid="uid://tkm3sfqp0prp" path="res://random_powerup.tscn" id="13_212po"]
 
 [node name="Level" type="Node2D" groups=["scorable"]]
 process_mode = 3
@@ -18,14 +20,14 @@ script = ExtResource("1_txdvm")
 
 [node name="Ball" parent="." instance=ExtResource("1_u52ul")]
 z_index = 10
-position = Vector2(163, 449)
+position = Vector2(324, 1050)
 freeze = true
 
 [node name="StaticLevelPart" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart"]
-color = Color(0.39041778, 0.48240846, 0.65757644, 1)
-polygon = PackedVector2Array(0, 1000, 324, 1200, 648, 1000, 648, -10000, 600, -10000, 600, 750, 548, 820, 548, 900, 400, 950, 400, 1050, 324, 1100, 248, 1050, 248, 950, 100, 900, 100, 820, 48, 750, 48, 0, 0, 0)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(-100, 1000, 324, 1200, 748, 1000, 748, -10000, 600, -10000, 600, 750, 548, 820, 548, 900, 400, 950, 400, 1050, 324, 1100, 248, 1050, 248, 950, 100, 900, 100, 820, 48, 750, 48, 0, -100, 0)
 
 [node name="Flipper" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
 position = Vector2(133, 865)
@@ -108,11 +110,33 @@ offset_top = -500.0
 offset_right = -324.0
 offset_bottom = -500.0
 
+[node name="ColorRect" type="ColorRect" parent="Camera"]
+z_index = 10
+offset_left = -324.0
+offset_top = -500.0
+offset_right = 324.0
+offset_bottom = 500.0
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Bell" type="AudioStreamPlayer2D" parent="Camera"]
+stream = ExtResource("11_jn63m")
+
+[node name="Credit" type="Label" parent="Camera"]
+z_index = 100
+offset_left = -324.0
+offset_top = 432.0
+offset_right = 324.0
+offset_bottom = 500.0
+theme_override_fonts/font = ExtResource("7_osrtb")
+theme_override_font_sizes/font_size = 30
+text = "By Max Fisch"
+horizontal_alignment = 1
+
 [node name="StaticLevelPart2" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart2"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
-polygon = PackedVector2Array(48, 100, 430, 0, 430, -40, 270, -100, 270, -175, 48, -375, 48, -10000, 0, -10000, 0, 100)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, 100, 430, 25, 430, -40, 270, -100, 270, -175, 48, -375, 48, -10000, -100, -10000, -100, 100)
 
 [node name="Flipper3" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
 position = Vector2(305, -130)
@@ -121,12 +145,12 @@ node_b = NodePath("../StaticLevelPart")
 
 [node name="Bumper2" parent="." instance=ExtResource("4_sfy6k")]
 position = Vector2(224, -800)
-points = 5000
+points = 2000
 
 [node name="StaticLevelPart4" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart4"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
 polygon = PackedVector2Array(600, -400, 370, -500, 370, -540, 530, -600, 530, -675, 600, -700, 648, -700, 648, -400)
 
 [node name="Flipper4" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
@@ -150,33 +174,33 @@ speed_boost = 1000.0
 [node name="StaticLevelPart5" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart5"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
 polygon = PackedVector2Array(48, -900, 250, -950, 250, -1050, 100, -1100, 100, -1200, 48, -1300)
 uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
 
 [node name="Bumper3" parent="." instance=ExtResource("4_sfy6k")]
 position = Vector2(324, -1500)
-points = 20000
+points = 5000
 
 [node name="StaticLevelPart6" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart6"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
 polygon = PackedVector2Array(600, -900, 398, -950, 398, -1050, 548, -1100, 548, -1200, 600, -1300)
 uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
 
 [node name="StaticLevelPart7" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart7"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
-polygon = PackedVector2Array(48, -2100, 250, -2050, 250, -1950, 100, -1900, 100, -1800, 48, -1700)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, -2300, 100, -2200, 100, -2100, 250, -2050, 250, -1950, 100, -1900, 100, -1800, 48, -1700)
 uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
 
 [node name="StaticLevelPart8" parent="." instance=ExtResource("2_vonw3")]
 
 [node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart8"]
-color = Color(0.39215687, 0.48235294, 0.65882355, 1)
-polygon = PackedVector2Array(600, -2100, 398, -2050, 398, -1950, 548, -1900, 548, -1800, 600, -1700)
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(600, -2300, 548, -2200, 548, -2100, 398, -2050, 398, -1950, 548, -1900, 548, -1800, 600, -1700)
 uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
 
 [node name="Flipper5" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
@@ -206,6 +230,216 @@ position = Vector2(135, -1865)
 rotation = -0.5235988
 node_b = NodePath("../StaticLevelPart")
 mirrored = true
+
+[node name="Flipper9" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(135, -2135)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Flipper10" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(513, -2135)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="Bumper4" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(168, -2700)
+points = 10000
+
+[node name="Bumper5" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(480, -2700)
+points = 10000
+
+[node name="Booster3" parent="." instance=ExtResource("8_8eu8s")]
+position = Vector2(324, -2590)
+scale = Vector2(0.5, 0.5)
+speed_boost = 1000.0
+
+[node name="StaticLevelPart9" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart9"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(600, -2900, 398, -2950, 398, -3050, 548, -3100, 548, -3200, 600, -3300)
+uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
+
+[node name="StaticLevelPart10" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart10"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, -2900, 250, -2950, 250, -3050, 100, -3100, 100, -3200, 48, -3300)
+uv = PackedVector2Array(-112.5, -35.5, -47.5, -73.5, -48.5, -113.5, -113.5, -123.5)
+
+[node name="Flipper11" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(135, -3135)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Flipper12" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(513, -3135)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="StaticLevelPart11" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart11"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(200, -3300, 324, -3250, 448, -3300, 448, -3375, 324, -3425, 200, -3375)
+
+[node name="Booster4" parent="." instance=ExtResource("8_8eu8s")]
+position = Vector2(324, -3550)
+speed_boost = 1000.0
+
+[node name="StaticLevelPart12" parent="." instance=ExtResource("2_vonw3")]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart12"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(200, -3975, 324, -3925, 448, -3975, 448, -4025, 348, -4075, 348, -4125, 324, -4150, 300, -4125, 300, -4075, 200, -4025)
+
+[node name="Bumper6" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(148, -3600)
+scale = Vector2(0.7, 0.7)
+points = 20000
+
+[node name="Bumper7" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(500, -3600)
+scale = Vector2(0.7, 0.7)
+points = 20000
+
+[node name="StaticLevelPart13" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(-325, 140)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart13"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(200, -3975, 324, -3925, 448, -3975, 448, -4025, 324, -4075, 200, -4025)
+
+[node name="StaticLevelPart14" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(325, 140)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart14"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(200, -3975, 324, -3925, 448, -3975, 448, -4025, 324, -4075, 200, -4025)
+
+[node name="Flipper13" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(385, -4100)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Flipper14" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(263, -4100)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="StaticLevelPart15" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(0, -4000)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart15"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(600, -400, 390, -500, 390, -540, 530, -600, 530, -675, 600, -700, 648, -700, 648, -400)
+
+[node name="Flipper15" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(495, -4630)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="StaticLevelPart16" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(0, -4000)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart16"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, -400, 258, -500, 258, -540, 118, -600, 118, -675, 48, -700, 0, -700, 0, -400)
+
+[node name="Flipper16" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(153, -4630)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="Bumper8" parent="." instance=ExtResource("4_sfy6k")]
+z_index = -1
+position = Vector2(148, -4395)
+points = 50000
+
+[node name="Bumper9" parent="." instance=ExtResource("4_sfy6k")]
+z_index = -1
+position = Vector2(500, -4395)
+points = 50000
+
+[node name="Bumper10" parent="." instance=ExtResource("4_sfy6k")]
+z_index = -1
+position = Vector2(324, -4800)
+points = 100000
+
+[node name="StaticLevelPart17" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(0, -4488)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart17"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(600, -400, 370, -500, 370, -540, 530, -600, 530, -675, 600, -700, 648, -700, 648, -400)
+
+[node name="Flipper17" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(495, -5118)
+rotation = 2.6179938
+node_b = NodePath("../StaticLevelPart")
+max_angle = 210
+min_angle = 150
+flipped = true
+
+[node name="StaticLevelPart18" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(0, -4488)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart18"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, -400, 278, -500, 278, -540, 118, -600, 118, -675, 48, -700, 0, -700, 0, -400)
+
+[node name="Flipper18" parent="." node_paths=PackedStringArray("node_b") instance=ExtResource("3_oi3di")]
+position = Vector2(153, -5118)
+rotation = 0.5235988
+node_b = NodePath("../StaticLevelPart")
+
+[node name="StaticLevelPart19" parent="." instance=ExtResource("2_vonw3")]
+position = Vector2(0, -5489)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticLevelPart19"]
+color = Color(0.4509804, 0.5372549, 0.68235296, 1)
+polygon = PackedVector2Array(48, -380, 278, -500, 363, -500, 600, -380, 600, -700, 48, -700)
+
+[node name="Bumper11" parent="." instance=ExtResource("4_sfy6k")]
+position = Vector2(324, -5796)
+points = 500000
+
+[node name="Bumper12" parent="." instance=ExtResource("4_sfy6k")]
+z_index = -1
+position = Vector2(158, -5647)
+points = 200000
+
+[node name="Bumper13" parent="." instance=ExtResource("4_sfy6k")]
+z_index = -1
+position = Vector2(490, -5647)
+points = 200000
+
+[node name="Powerups" type="Node" parent="."]
+
+[node name="RandomPowerup" parent="Powerups" instance=ExtResource("13_212po")]
+position = Vector2(153, -1353)
+
+[node name="RandomPowerup2" parent="Powerups" instance=ExtResource("13_212po")]
+position = Vector2(125, -3350)
+
+[node name="RandomPowerup3" parent="Powerups" instance=ExtResource("13_212po")]
+position = Vector2(324, -4250)
+
+[node name="RandomPowerup4" parent="Powerups" instance=ExtResource("13_212po")]
+position = Vector2(324, -5500)
 
 [connection signal="fell_all_the_way" from="Ball" to="." method="_on_ball_fell_all_the_way"]
 [connection signal="timeout" from="UiUpdateTimer" to="." method="_on_ui_update_timer_timeout"]

@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="52.916668mm"
-   height="52.916664mm"
-   viewBox="0 0 52.916668 52.916664"
+   width="53.306126mm"
+   height="53.306122mm"
+   viewBox="0 0 53.306126 53.306122"
    version="1.1"
    id="svg1"
    inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
@@ -24,8 +24,8 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="2.2783488"
-     inkscape:cx="82.296443"
-     inkscape:cy="102.4865"
+     inkscape:cx="83.393728"
+     inkscape:cy="103.36433"
      inkscape:window-width="1920"
      inkscape:window-height="1131"
      inkscape:window-x="0"
@@ -38,9 +38,9 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(-41.560868,-64.792705)">
+     transform="translate(-41.36614,-64.597977)">
     <ellipse
-       style="fill:#3bbcc9;fill-opacity:1;stroke:#457fad;stroke-width:0.610544;stroke-opacity:1"
+       style="fill:#89bdc5;fill-opacity:1;stroke:#668288;stroke-width:1;stroke-dasharray:none;stroke-opacity:1"
        id="path1"
        cx="68.019203"
        cy="91.251038"
@@ -48,7 +48,7 @@
        ry="26.153061" />
     <path
        sodipodi:type="star"
-       style="fill:#73d154;fill-opacity:1;stroke:#45ae5d;stroke-width:1.23534;stroke-opacity:1"
+       style="fill:#7acd5c;fill-opacity:1;stroke:#52af4b;stroke-width:1.23534;stroke-opacity:1"
        id="path2"
        inkscape:flatsided="false"
        sodipodi:sides="7"
