@@ -23,13 +23,13 @@ func _physics_process(delta):
 	var target_angle = deg_to_rad(max_angle) if ((flipping and Global.flippers_enabled) == flipped) != mirrored else deg_to_rad(min_angle)
 	# Rotate toward target using angular velocity
 	var diff = a(target_angle - rotation)
-	if a(rotation - deg_to_rad(max_angle)) > 0:
+	if a(rotation - deg_to_rad(max_angle)) > 0.01:
 		rotation = a(deg_to_rad(max_angle))
 		if angular_velocity > 0:
 			if angular_velocity > 3	:
 				$Clack.play(0.1)
 			angular_velocity = -0.75 * abs(angular_velocity)
-	if a(rotation - deg_to_rad(min_angle)) < 0:
+	if a(rotation - deg_to_rad(min_angle)) < -0.01:
 		rotation = a(deg_to_rad(min_angle))
 		if angular_velocity < 0:
 			if angular_velocity < -3:
@@ -39,6 +39,7 @@ func _physics_process(delta):
 	angular_velocity += diff * P * delta - angular_velocity * delta * D
 	angular_velocity = clampf(angular_velocity, -max_speed, max_speed)
 	#print(rotation)
+
 
 func _input(event):
 	var event_name = "right_flip" if flipped else "left_flip"
