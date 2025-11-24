@@ -22,6 +22,7 @@ Global="*res://Global.gd"
 
 window/size/viewport_width=648
 window/size/viewport_height=1000
+window/size/resizable=false
 
 [global_group]
 

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bxohg6yedgyy3"]
+[gd_scene load_steps=5 format=3 uid="uid://bxohg6yedgyy3"]
 
 [ext_resource type="Script" uid="uid://cypebod2y6t20" path="res://bounce/bounce.gd" id="1_bklnn"]
 [ext_resource type="Texture2D" uid="uid://bp40bjlcqv54t" path="res://bounce/bounce.svg" id="2_bklnn"]
+[ext_resource type="AudioStream" uid="uid://cb1fiwai21404" path="res://sounds/powerup.wav" id="3_jfd6w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vwa5t"]
 radius = 50.0
@@ -14,5 +15,8 @@ shape = SubResource("CircleShape2D_vwa5t")
 
 [node name="Bounce" type="Sprite2D" parent="."]
 texture = ExtResource("2_bklnn")
+
+[node name="PowerUp" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_jfd6w")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

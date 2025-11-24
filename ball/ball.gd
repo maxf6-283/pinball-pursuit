@@ -93,9 +93,9 @@ func _physics_process(delta) -> void:
 	if in_fall_mode and linear_velocity.length() < 1.0:
 		linear_velocity += Vector2.from_angle(randf() * TAU) * 250.0
 	
-	if cheat_mode:
-		var diff = get_global_mouse_position() - global_position
-		linear_velocity += diff * delta * 10
+	#if cheat_mode:
+		#var diff = get_global_mouse_position() - global_position
+		#linear_velocity += diff * delta * 10
 	
 	if position.x < -100 or position.x > 748:
 		position.x = 342
@@ -106,7 +106,10 @@ func _physics_process(delta) -> void:
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("collide") and Global.can_get_points:
 		if $ClackCooldownTimer.is_stopped():
-			$Hit.play(0.33)
+			if bounce_mode:
+				$HitRubber.play()
+			else:
+				$Hit.play(0.33)
 			$ClackCooldownTimer.start()
 		if body.is_in_group("scorecollide") and linear_velocity.length() > 100:
 			get_tree().get_first_node_in_group("scorable").add_score(10 * Global.scoring_multiplier)
